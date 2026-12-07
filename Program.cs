@@ -63,3 +63,29 @@ void task2()
         }
     }
 }
+
+void task4(string country)
+{
+    var list = allAuthors.Join(allBooks,
+        author=>author.id,
+        book => book.author_id,
+        (author,book) => new
+        {
+            author.name,
+            book.price
+        })
+        .GroupBy(x => x.name)             // 3. Групуємо по імені автора
+        .Select(g => new                  // 4. Рахуємо статистику по кожній групі g
+        {
+            name = g.Key,                 // g.Key — це те, по чому групували (ім'я автора)
+            count = g.Count(),            // кількість елементів у групі
+            avgPrice = g.Average(x => x.price) // середня ціна по групі
+        })
+        .ToList();
+
+    Console.WriteLine("Task 4\n");
+    foreach (var item in list)
+    {
+        Console.WriteLine($"{item.name}: книг — {item.count}, середня ціна — {item.avgPrice:F2} грн");
+    }
+}
