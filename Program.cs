@@ -20,7 +20,27 @@ void task1 (string genre, decimal maxPrice)
     Console.WriteLine("Task 1\n");
     foreach (var item in list)
     {
-        Console.WriteLine($"{item.title} ({item.year}) - {item.price} grn");
+        Console.WriteLine($"{item.title} ({item.year}) - {item.price} grn\n");
     }
 }
 task1("Антиутопія", 350m);
+
+void task2()
+{
+    var list = allLoans.Where(p => p.return_date == null)
+        .Join(allBooks,
+        loan => loan.book_id,
+        book => book.id,
+        (loan,book) => new
+        {
+            book.title,
+            loan.reader,
+            loan.loan_date
+        }
+        ).ToList();
+    Console.WriteLine("Task 2\n");
+    foreach(var item in list)
+    {
+        Console.WriteLine($"{item.title} — {item.reader} (взято {item.loan_date})");
+    }
+}
