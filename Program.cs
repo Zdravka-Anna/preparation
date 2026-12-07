@@ -43,4 +43,23 @@ void task2()
     {
         Console.WriteLine($"{item.title} — {item.reader} (взято {item.loan_date})");
     }
+
+    void task3 (string name, short minYear)
+    {
+        var list = allAuthors.Join(allBooks,
+            author => author.id,
+            book => book.author_id,
+            (author, book) => new
+            {
+                author.name,
+                book.title,
+                book.year
+
+            }).Where(p=>p.name == name && p.year > minYear).OrderBy(p=>p.title).ToList();
+        Console.WriteLine("Task 3\n");
+        foreach (var item in list)
+        {
+            Console.WriteLine($"{item.title} — {item.name}, {item.year})");
+        }
+    }
 }
